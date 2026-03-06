@@ -1,0 +1,16 @@
+# IntelliJ
+.idea
+*.iml
+
+# Maven
+target/
+
+# Logs
+*.log
+
+# Mac
+.DS_Store
+
+# Node (future frontend)
+node_modules
+build
