@@ -4,6 +4,7 @@ import com.project.billingsoftware.entity.CategoryEntity;
 import com.project.billingsoftware.io.CategoryRequest;
 import com.project.billingsoftware.io.CategoryResponse;
 import com.project.billingsoftware.repository.CategoryRepository;
+import com.project.billingsoftware.repository.ItemRepository;
 import com.project.billingsoftware.service.CategoryService;
 import com.project.billingsoftware.service.FileUploadService;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
     private final FileUploadService fileUploadService;
-
+    private final ItemRepository itemRepository;
 
     @Override
     public CategoryResponse add(CategoryRequest request , MultipartFile file) throws IOException {
@@ -52,6 +53,7 @@ public class CategoryServiceImpl implements CategoryService {
 
 
     private CategoryResponse convertToResponse(CategoryEntity newCategory) {
+        Integer itemsCount = itemRepository.countByCategoryId(newCategory.getId());
         return CategoryResponse.builder()
                 .categoryId(newCategory.getCategoryId())
                 .name(newCategory.getName())
@@ -60,6 +62,7 @@ public class CategoryServiceImpl implements CategoryService {
                 .imgUrl(newCategory.getImgUrl())
                 .createdAt(newCategory.getCreatedAt())
                 .updatedAt(newCategory.getUpdatedAt())
+                .items(itemsCount)
                 .build();
     }
 
