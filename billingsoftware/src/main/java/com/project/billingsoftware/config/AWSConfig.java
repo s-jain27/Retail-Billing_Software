@@ -10,7 +10,7 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 
 @Configuration
-public class AWSConfig {
+public class  AWSConfig {
     @Value("${aws.accessKey}")
     private String accessKey;
 

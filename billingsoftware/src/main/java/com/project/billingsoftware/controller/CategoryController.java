@@ -17,6 +17,7 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
+@CrossOrigin("*")
 public class CategoryController {
 
 
@@ -41,7 +42,7 @@ public class CategoryController {
     }
 
 
-    @GetMapping
+    @GetMapping("/categories")
     public ResponseEntity<List<CategoryResponse>> fetchCategories(){
         List<CategoryResponse> response =categoryService.read();
         return ResponseEntity
