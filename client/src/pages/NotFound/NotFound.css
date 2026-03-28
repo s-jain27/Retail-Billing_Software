@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ── CONTAINER ── */
+.not-found-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 20px;
+    overflow-y: hidden !important;
+    font-family: 'Outfit', sans-serif;
+    background-color: #0b0b0b;
+    background-image:
+        repeating-linear-gradient(rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px),
+        repeating-linear-gradient(90deg, rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px);
+}
+
+/* ── CONTENT CARD ── */
+.not-found-content {
+    max-width: 520px;
+    padding: 48px 40px;
+    background: rgba(14, 12, 9, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    position: relative;
+}
+
+/* gold top accent line */
+.not-found-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: #e8a020;
+    border-radius: 999px;
+}
+
+/* ── 404 NUMBER ── */
+.not-found-title {
+    font-size: 120px;
+    font-weight: 800;
+    color: #e8a020;
+    margin: 0 0 4px;
+    line-height: 1;
+    letter-spacing: -4px;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ── SUBTITLE ── */
+.not-found-subtitle {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 12px 0 10px;
+    color: #ffffff;
+    letter-spacing: -0.4px;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ── MESSAGE ── */
+.not-found-message {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 32px;
+    line-height: 1.65;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ── BUTTON ── */
+.not-found-button {
+    background: #e8a020;
+    color: #0b0b0b;
+    border: none;
+    padding: 13px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.2px;
+    transition: background 0.18s, transform 0.1s;
+}
+
+.not-found-button:hover {
+    background: #d4911a;
+}
+
+.not-found-button:active {
+    transform: scale(0.98);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .not-found-title {
+        font-size: 80px;
+        letter-spacing: -2px;
+    }
+    .not-found-subtitle {
+        font-size: 20px;
+    }
+    .not-found-content {
+        padding: 36px 24px;
+    }
+}

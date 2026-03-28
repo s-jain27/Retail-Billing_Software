@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ── MAIN CONTAINER ── */
+.users-container {
+    display: flex;
+    gap: 16px;
+    padding: 18px 20px;
+    height: calc(100vh - 52px);
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    background-color: #0b0b0b;
+    background-image:
+        repeating-linear-gradient(rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px),
+        repeating-linear-gradient(90deg, rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px);
+}
+
+/* ── LEFT COLUMN ── */
+.left-column {
+    flex: 0.7;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 20px;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: rgba(14, 12, 9, 0.92);
+    overflow-y: auto;
+}
+.left-column::-webkit-scrollbar { width: 4px; }
+.left-column::-webkit-scrollbar-thumb { background: rgba(232,160,32,0.2); border-radius: 999px; }
+.left-column::-webkit-scrollbar-track { background: transparent; }
+
+/* ── RIGHT COLUMN ── */
+.right-column {
+    flex: 0.3;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 18px;
+    height: 100%;
+    box-sizing: border-box;
+    background: rgba(14, 12, 9, 0.92);
+    overflow-y: auto;
+}
+.right-column::-webkit-scrollbar { width: 4px; }
+.right-column::-webkit-scrollbar-thumb { background: rgba(232,160,32,0.2); border-radius: 999px; }
+.right-column::-webkit-scrollbar-track { background: transparent; }
+
+/* ── LABELS ── */
+.users-container .form-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: rgba(255, 255, 255, 0.32) !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+    margin-bottom: 7px !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+/* ── INPUTS / SELECT / TEXTAREA ── */
+.users-container .form-control,
+.users-container select.form-control,
+.users-container .form-select {
+    font-family: 'Outfit', sans-serif !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 10px !important;
+    color: #e8e8e8 !important;
+    font-size: 13px !important;
+    padding: 11px 14px !important;
+    outline: none !important;
+    transition: border-color 0.2s, background 0.2s;
+}
+.users-container .form-control:focus,
+.users-container select.form-control:focus,
+.users-container .form-select:focus {
+    border-color: rgba(232, 160, 32, 0.5) !important;
+    background: rgba(232, 160, 32, 0.04) !important;
+    box-shadow: none !important;
+}
+.users-container .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.18) !important;
+}
+.users-container select.form-control option,
+.users-container .form-select option {
+    background: #0f0d0b !important;
+    color: #e8e8e8 !important;
+}
+
+/* ── SEARCH INPUT GROUP ── */
+.users-container .input-group .form-control {
+    border-right: none !important;
+    border-radius: 10px 0 0 10px !important;
+}
+.users-container .input-group-text {
+    background: #e8a020 !important;
+    border: 1px solid #e8a020 !important;
+    border-radius: 0 10px 10px 0 !important;
+    color: #0b0b0b !important;
+    cursor: pointer;
+    transition: background 0.18s;
+    padding: 10px 14px;
+}
+.users-container .input-group-text:hover {
+    background: #d4911a !important;
+    border-color: #d4911a !important;
+}
+.users-container .input-group-text i { font-size: 14px; font-weight: 700; }
+
+/* ── CARD ── */
+.users-container .card {
+    background: rgba(20, 17, 12, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px !important;
+    font-family: 'Outfit', sans-serif;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.users-container .card:hover {
+    border-color: rgba(232, 160, 32, 0.25) !important;
+    transform: translateY(-2px);
+}
+.users-container .card-body { padding: 14px 16px !important; }
+.users-container .card-title {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    margin-bottom: 4px !important;
+}
+.users-container .card-text,
+.users-container .card p {
+    font-size: 12px !important;
+    color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ── USER AVATAR / INITIALS ── */
+.users-container .user-avatar,
+.users-container .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(232, 160, 32, 0.12);
+    border: 1.5px solid rgba(232, 160, 32, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #e8a020;
+    flex-shrink: 0;
+}
+
+/* ── ROLE BADGE ── */
+.users-container .badge {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+}
+.users-container .badge.text-bg-warning,
+.users-container .badge.bg-warning {
+    background: rgba(232, 160, 32, 0.12) !important;
+    color: #e8a020 !important;
+    border: 1px solid rgba(232, 160, 32, 0.25) !important;
+}
+.users-container .badge.text-bg-success,
+.users-container .badge.bg-success {
+    background: rgba(60, 180, 80, 0.1) !important;
+    color: #3cb454 !important;
+    border: 1px solid rgba(60, 180, 80, 0.22) !important;
+}
+.users-container .badge.text-bg-danger,
+.users-container .badge.bg-danger {
+    background: rgba(220, 60, 60, 0.1) !important;
+    color: #dc3c3c !important;
+    border: 1px solid rgba(220, 60, 60, 0.22) !important;
+}
+.users-container .badge.text-bg-info,
+.users-container .badge.bg-info {
+    background: rgba(60, 130, 220, 0.1) !important;
+    color: #3c82dc !important;
+    border: 1px solid rgba(60, 130, 220, 0.22) !important;
+}
+
+/* ── TABLE ── */
+.users-container table {
+    font-family: 'Outfit', sans-serif;
+    width: 100%;
+    border-collapse: collapse;
+}
+.users-container thead tr {
+    background: rgba(232, 160, 32, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.users-container th {
+    padding: 11px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.32);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    text-align: left;
+}
+.users-container td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 13px;
+}
+.users-container tbody tr:last-child td { border-bottom: none; }
+.users-container tbody tr:hover td {
+    background: rgba(232, 160, 32, 0.04);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ── BUTTONS ── */
+.users-container .btn-warning {
+    background: #e8a020 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    color: #0b0b0b !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 12px !important;
+    transition: background 0.18s, transform 0.1s !important;
+}
+.users-container .btn-warning:hover { background: #d4911a !important; }
+.users-container .btn-warning:active { transform: scale(0.98) !important; }
+.users-container .btn-warning:disabled {
+    background: rgba(232, 160, 32, 0.4) !important;
+    cursor: not-allowed !important;
+}
+
+.users-container .btn-danger {
+    background: rgba(220, 60, 60, 0.1) !important;
+    border: 1px solid rgba(220, 60, 60, 0.22) !important;
+    border-radius: 8px !important;
+    color: #dc3c3c !important;
+    font-size: 13px !important;
+    padding: 6px 10px !important;
+    transition: background 0.18s, border-color 0.18s, transform 0.1s;
+}
+.users-container .btn-danger:hover {
+    background: rgba(220, 60, 60, 0.22) !important;
+    border-color: rgba(220, 60, 60, 0.4) !important;
+    transform: scale(0.97);
+}
+
+.users-container .btn-secondary {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    color: rgba(255, 255, 255, 0.55) !important;
+    font-size: 13px !important;
+    padding: 6px 10px !important;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.users-container .btn-secondary:hover {
+    background: rgba(232, 160, 32, 0.08) !important;
+    border-color: rgba(232, 160, 32, 0.25) !important;
+    color: #e8a020 !important;
+}
+
+/* ── SCROLLBAR GLOBAL ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(232,160,32,0.18); border-radius: 999px; }

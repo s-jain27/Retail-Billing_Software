@@ -1,0 +1,122 @@
+/* ── NAVBAR ── */
+.navbar {
+    background: rgba(8, 8, 8, 0.97); /* 🔥 added */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* 🔥 added */
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4); /* 🔥 upgraded */
+}
+
+/* ── BRAND ── */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #ffffff !important; /* 🔥 added */
+}
+
+/* ── NAV LINKS ── */
+.nav-link {
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-right: 1rem;
+    transition: color 0.2s, border-bottom 0.2s;
+    color: rgba(255, 255, 255, 0.38) !important; /* 🔥 updated */
+    border-bottom: 2px solid transparent; /* 🔥 added */
+}
+
+/* hover */
+.nav-link:hover {
+    color: rgba(255, 255, 255, 0.78) !important; /* 🔥 updated */
+    border-bottom: 2px solid rgba(232, 160, 32, 0.35); /* 🔥 added */
+}
+
+/* active */
+.nav-link.active {
+    color: #e8a020 !important; /* 🔥 gold highlight */
+    border-bottom: 2px solid #e8a020;
+}
+
+/* ── INPUT ── */
+.form-control {
+    border-radius: 20px 0 0 20px;
+    background: rgba(255, 255, 255, 0.05); /* 🔥 added */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* 🔥 added */
+    color: #fff; /* 🔥 added */
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ── BUTTON ── */
+.btn-outline-light {
+    border-radius: 0 20px 20px 0;
+    border-color: rgba(232, 160, 32, 0.5); /* 🔥 updated */
+    color: #e8a020; /* 🔥 updated */
+}
+
+/* hover */
+.btn-outline-light:hover {
+    background: #e8a020;
+    color: #111;
+    border-color: #e8a020;
+}.logo-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #e8a020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-box svg {
+    width: 18px;
+    height: 18px;
+    stroke: #111;
+    stroke-width: 2;
+    fill: none;
+}
+
+.brand-text {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+}/* DROPDOWN CONTAINER */
+.dropdown-menu {
+    background: #0f0d0b !important;
+    border: 1px solid rgba(277,255, 0.08) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+    padding: 6px !important;
+    min-width: 170px;
+}
+
+/* ITEMS */
+.dropdown-item {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.55) !important;
+    border-radius: 8px;
+    padding: 8px 14px !important;
+    transition: all 0.2s ease;
+}
+
+/* HOVER */
+.dropdown-item:hover {
+    background: rgba(232, 160, 32, 0.09) !important;
+    color: #e8a020 !important;
+}
+
+/* DIVIDER */
+.dropdown-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* LOGOUT (last item) */
+.dropdown-item:last-child {
+    color: rgba(235, 229, 229, 0.75) !important;
+}
+
+.dropdown-item:last-child:hover {
+    background: rgba(232, 167, 62, 0.09) !important;
+    color: #ec8722 !important;
+}
