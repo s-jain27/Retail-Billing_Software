@@ -1,0 +1,161 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ── CONTAINER ── */
+.orders-history-container {
+    padding: 20px;
+    height: calc(100vh - 52px);
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    background-color: #0b0b0b;
+    background-image:
+        repeating-linear-gradient(rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px),
+        repeating-linear-gradient(90deg, rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px);
+    overflow-y: auto;
+}
+.orders-history-container::-webkit-scrollbar { width: 4px; }
+.orders-history-container::-webkit-scrollbar-thumb { background: rgba(232,160,32,0.2); border-radius: 999px; }
+.orders-history-container::-webkit-scrollbar-track { background: transparent; }
+
+/* ── HEADING ── */
+.orders-history-container h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+    margin-bottom: 16px;
+}
+
+/* ── TABLE WRAPPER ── */
+.orders-history-container .table-responsive {
+    background: rgba(14, 12, 9, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* ── TABLE ── */
+.orders-history-container .table {
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+/* ── THEAD ── */
+.orders-history-container .table thead tr,
+.orders-history-container .table thead tr.table-dark,
+.orders-history-container .table > thead {
+    background: rgba(232, 160, 32, 0.08) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.orders-history-container .table th {
+    font-weight: 600 !important;
+    font-size: 11px !important;
+    color: rgba(255, 255, 255, 0.45) !important;
+    letter-spacing: 0.9px !important;
+    text-transform: uppercase !important;
+    padding: 13px 16px !important;
+    border: none !important;
+    background: transparent !important;
+    font-family: 'Outfit', sans-serif !important;
+    white-space: nowrap !important;
+}
+
+/* ── TBODY ALL ROWS — dark bg fix ── */
+.orders-history-container .table tbody tr,
+.orders-history-container .table tbody tr:nth-of-type(odd),
+.orders-history-container .table tbody tr:nth-of-type(even),
+.orders-history-container .table-striped > tbody > tr:nth-of-type(odd) > *,
+.orders-history-container .table-striped > tbody > tr:nth-of-type(even) > * {
+    background: transparent !important;
+    background-color: transparent !important;
+    --bs-table-accent-bg: transparent !important;
+    --bs-table-striped-bg: transparent !important;
+    --bs-table-bg: transparent !important;
+}
+
+/* ── TD ── */
+.orders-history-container .table td {
+    vertical-align: middle !important;
+    font-size: 13px !important;
+    color: rgba(255, 255, 255, 0.62) !important;
+    padding: 13px 16px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-top: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+.orders-history-container .table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* ── HOVER ── */
+.orders-history-container .table tbody tr:hover td {
+    background: rgba(232, 160, 32, 0.05) !important;
+    background-color: rgba(232, 160, 32, 0.05) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ── ORDER ID ── */
+.orders-history-container .table td:first-child {
+    font-weight: 600 !important;
+    color: #e8a020 !important;
+    font-size: 12px !important;
+}
+
+/* ── TEXT MUTED ── */
+.orders-history-container .text-muted {
+    color: rgba(255, 255, 255, 0.28) !important;
+    font-size: 11px !important;
+}
+
+/* ── BADGES ── */
+.orders-history-container .badge {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    font-family: 'Outfit', sans-serif !important;
+    letter-spacing: 0.2px !important;
+}
+.orders-history-container .badge.bg-success,
+.orders-history-container .badge.text-bg-success {
+    background: rgba(60, 180, 80, 0.12) !important;
+    color: #3cb454 !important;
+    border: 1px solid rgba(60, 180, 80, 0.25) !important;
+}
+.orders-history-container .badge.bg-warning,
+.orders-history-container .badge.text-bg-warning {
+    background: rgba(232, 160, 32, 0.12) !important;
+    color: #e8a020 !important;
+    border: 1px solid rgba(232, 160, 32, 0.25) !important;
+}
+.orders-history-container .badge.bg-danger,
+.orders-history-container .badge.text-bg-danger {
+    background: rgba(220, 60, 60, 0.12) !important;
+    color: #dc3c3c !important;
+    border: 1px solid rgba(220, 60, 60, 0.25) !important;
+}
+.orders-history-container .badge.bg-info,
+.orders-history-container .badge.text-bg-info {
+    background: rgba(60, 130, 220, 0.12) !important;
+    color: #3c82dc !important;
+    border: 1px solid rgba(60, 130, 220, 0.25) !important;
+}
+.orders-history-container .badge.bg-secondary {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: rgba(255, 255, 255, 0.45) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .orders-history-container .table-responsive { overflow-x: auto; }
+    .orders-history-container .table td,
+    .orders-history-container .table th { white-space: nowrap; }
+}

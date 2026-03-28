@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ── BASE ── */
+body, html {
+    height: 100%;
+    overflow-y: hidden;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ── WRAPPER ── */
+.dashboard-wrapper {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: #0b0b0b;
+    background-image:
+        repeating-linear-gradient(rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px),
+        repeating-linear-gradient(90deg, rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px);
+}
+
+/* ── CONTAINER ── */
+.dashboard-container {
+    padding: 22px 24px;
+    min-height: 100vh;
+    color: #e9ecef;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ── LOADING / ERROR ── */
+.loading,
+.error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #e8a020;
+    font-size: 1.1rem;
+    font-family: 'Outfit', sans-serif;
+    background: #0b0b0b;
+    letter-spacing: 0.3px;
+}
+
+/* ── STATS GRID ── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* ── STAT CARD ── */
+.stat-card {
+    background: rgba(18, 16, 12, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232, 160, 32, 0.28);
+    box-shadow: 0 8px 28px rgba(232, 160, 32, 0.08);
+}
+
+/* ── STAT ICON ── */
+.stat-icon {
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #e8a020;
+    background: rgba(232, 160, 32, 0.10);
+    border: 1px solid rgba(232, 160, 32, 0.18);
+}
+
+/* ── STAT CONTENT ── */
+.stat-content h3 {
+    margin: 0 0 4px 0;
+    color: rgba(255, 255, 255, 0.38);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.stat-content p {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    line-height: 1;
+}
+
+/* ── RECENT ORDERS CARD ── */
+.recent-orders-card {
+    background: rgba(14, 12, 9, 0.93);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 20px 22px;
+}
+
+/* ── RECENT ORDERS TITLE ── */
+.recent-orders-title {
+    color: #ffffff;
+    margin: 0 0 4px 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    letter-spacing: -0.2px;
+}
+
+.recent-orders-title i {
+    color: #e8a020;
+    font-size: 1rem;
+}
+
+/* ── TABLE CONTAINER ── */
+.orders-table-container {
+    overflow-x: auto;
+    margin-top: 14px;
+}
+
+/* ── ORDERS TABLE ── */
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.orders-table thead tr {
+    background: rgba(232, 160, 32, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.orders-table th {
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.32);
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+}
+
+.orders-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.84rem;
+}
+
+.orders-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.orders-table tbody tr:hover td {
+    background: rgba(232, 160, 32, 0.04);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ── PAYMENT METHOD BADGES ── */
+.payment-method {
+    display: inline-flex;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.payment-method.cash {
+    background: rgba(60, 180, 80, 0.12);
+    color: #3cb454;
+    border: 1px solid rgba(60, 180, 80, 0.22);
+}
+
+.payment-method.card {
+    background: rgba(60, 130, 220, 0.12);
+    color: #3c82dc;
+    border: 1px solid rgba(60, 130, 220, 0.22);
+}
+
+.payment-method.upi {
+    background: rgba(160, 60, 220, 0.12);
+    color: #a03cdc;
+    border: 1px solid rgba(160, 60, 220, 0.22);
+}
+
+/* ── STATUS BADGES ── */
+.status-badge {
+    display: inline-flex;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.status-badge.completed,
+.status-badge.success {
+    background: rgba(60, 180, 80, 0.10);
+    color: #3cb454;
+    border: 1px solid rgba(60, 180, 80, 0.20);
+}
+
+.status-badge.pending {
+    background: rgba(232, 160, 32, 0.10);
+    color: #e8a020;
+    border: 1px solid rgba(232, 160, 32, 0.22);
+}
+
+.status-badge.processing {
+    background: rgba(60, 130, 220, 0.10);
+    color: #3c82dc;
+    border: 1px solid rgba(60, 130, 220, 0.20);
+}
+
+.status-badge.failed,
+.status-badge.cancelled {
+    background: rgba(220, 60, 60, 0.10);
+    color: #dc3c3c;
+    border: 1px solid rgba(220, 60, 60, 0.20);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .stat-icon {
+        margin: 0 auto;
+    }
+
+    .dashboard-container {
+        padding: 16px;
+    }
+}

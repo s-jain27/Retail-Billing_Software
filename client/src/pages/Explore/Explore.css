@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ── MAIN CONTAINER ── */
+.explore-container {
+    display: flex;
+    gap: 16px;
+    padding: 18px 20px;
+    height: calc(100vh - 52px);
+    box-sizing: border-box;
+    background-color: #0b0b0b;
+    background-image:
+        repeating-linear-gradient(rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px),
+        repeating-linear-gradient(90deg, rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px);
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ── LEFT COLUMN ── */
+.left-column {
+    flex: 0.7;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 18px;
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: rgba(14, 12, 9, 0.92);
+}
+
+.first-row {
+    flex: 0.3;
+    box-sizing: border-box;
+}
+
+.horizontal-line {
+    margin: 16px 0;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.second-row {
+    flex: 0.7;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.second-row::-webkit-scrollbar {
+    width: 4px;
+}
+.second-row::-webkit-scrollbar-track {
+    background: transparent;
+}
+.second-row::-webkit-scrollbar-thumb {
+    background: rgba(232, 160, 32, 0.2);
+    border-radius: 999px;
+}
+
+/* ── RIGHT COLUMN ── */
+.right-column {
+    flex: 0.3;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 18px;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: rgba(14, 12, 9, 0.92);
+}
+
+/* ── CUSTOMER INPUTS ── */
+.right-column label,
+.right-column .form-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.28);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.right-column input,
+.right-column .form-control {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 10px !important;
+    color: #e8e8e8 !important;
+    font-size: 13px !important;
+    font-family: 'Outfit', sans-serif !important;
+    padding: 10px 14px !important;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.right-column input:focus,
+.right-column .form-control:focus {
+    border-color: rgba(232, 160, 32, 0.45) !important;
+    background: rgba(232, 160, 32, 0.03) !important;
+    box-shadow: none !important;
+    outline: none;
+}
+
+.right-column input::placeholder,
+.right-column .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ── SEARCH BAR ── */
+.search-bar,
+input[type="search"],
+input[placeholder="Search items.."] {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 10px 0 0 10px !important;
+    color: #e8e8e8 !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 13px !important;
+    padding: 10px 16px !important;
+    transition: border-color 0.2s;
+}
+
+.search-bar:focus,
+input[type="search"]:focus {
+    border-color: rgba(232, 160, 32, 0.45) !important;
+    background: rgba(232, 160, 32, 0.03) !important;
+    box-shadow: none !important;
+    outline: none;
+}
+
+/* Search button */
+.search-btn,
+button[type="submit"] {
+    background: #e8a020 !important;
+    border: none !important;
+    border-radius: 0 10px 10px 0 !important;
+    color: #0b0b0b !important;
+    padding: 10px 16px !important;
+    cursor: pointer;
+    transition: background 0.18s;
+}
+.search-btn:hover,
+button[type="submit"]:hover {
+    background: #d4911a !important;
+}
+
+/* ── CATEGORY CARD ── */
+.category-card,
+.first-row .card {
+    background: rgba(24, 20, 14, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    transition: border-color 0.2s, transform 0.2s;
+    font-family: 'Outfit', sans-serif;
+}
+
+.category-card:hover,
+.first-row .card:hover {
+    border-color: rgba(232, 160, 32, 0.3) !important;
+    transform: translateY(-2px);
+}
+
+.category-card.active,
+.category-card.selected {
+    border-color: #e8a020 !important;
+    background: rgba(232, 160, 32, 0.07) !important;
+}
+
+.category-card .card-title,
+.first-row .card-title {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #fff !important;
+}
+
+.category-card .card-text,
+.first-row .card-text {
+    font-size: 11px !important;
+    color: rgba(255, 255, 255, 0.38) !important;
+}
+
+/* ── ITEM CARDS ── */
+.item-card,
+.second-row .card {
+    background: rgba(20, 17, 12, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+}
+
+.item-card:hover,
+.second-row .card:hover {
+    border-color: rgba(232, 160, 32, 0.28) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(232, 160, 32, 0.07);
+}
+
+.item-card .card-title,
+.second-row .card-title {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #fff !important;
+}
+
+.item-card .card-text,
+.second-row .card-text {
+    font-size: 12px !important;
+    color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* item price */
+.item-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #e8a020;
+}
+
+/* ── CART SECTION ── */
+.cart-summary-container {
+    flex: 0.3;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 14px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.cart-empty {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.22);
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* ── CART ITEM ── */
+.cart-item {
+    background: rgba(232, 160, 32, 0.06);
+    border: 1px solid rgba(232, 160, 32, 0.12);
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Outfit', sans-serif;
+    transition: border-color 0.18s;
+}
+
+.cart-item:hover {
+    border-color: rgba(232, 160, 32, 0.25);
+}
+
+.cart-item-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.cart-item-price {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e8a020;
+}
+
+.cart-item-qty {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.38);
+}
+
+/* ── CART TOTALS ── */
+.cart-row,
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    font-family: 'Outfit', sans-serif;
+}
+
+.cart-row.total,
+.summary-row.total {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    margin-top: 6px;
+    padding-top: 10px;
+}
+
+.cart-row span:last-child,
+.summary-row span:last-child {
+    color: #e8a020;
+    font-weight: 600;
+}
+
+/* ── PAYMENT BUTTONS ── */
+.btn-cash {
+    background: #1a7a2e !important;
+    border: none !important;
+    border-radius: 10px !important;
+    color: #fff !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    padding: 11px 0 !important;
+    flex: 1;
+    transition: background 0.18s, transform 0.1s;
+    cursor: pointer;
+}
+.btn-cash:hover { background: #158026 !important; }
+.btn-cash:active { transform: scale(0.98); }
+
+.btn-upi {
+    background: #1a4fa0 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    color: #fff !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    padding: 11px 0 !important;
+    flex: 1;
+    transition: background 0.18s, transform 0.1s;
+    cursor: pointer;
+}
+.btn-upi:hover { background: #163d80 !important; }
+.btn-upi:active { transform: scale(0.98); }
+
+.btn-place-order,
+.place-order-btn {
+    width: 100% !important;
+    background: #e8a020 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    color: #0b0b0b !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    padding: 13px 0 !important;
+    margin-top: 10px !important;
+    cursor: pointer;
+    letter-spacing: 0.2px;
+    transition: background 0.18s, transform 0.1s;
+}
+.cart-items-container {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column; /* Items ko upar se neeche stack karne ke liye */
+    justify-content: center; /* Empty message ko center rakhne ke liye */
+    align-items: center;
+}
+
+/* Jab cart mein items hon, toh unhe top se start karne ke liye (Optional but recommended) */
+.cart-items-container:not(:empty) {
+    justify-content: flex-start;
+    align-items: stretch;
+}
+.btn-place-order:hover,
+.place-order-btn:hover { background: #d4911a !important; }
+.btn-place-order:active,
+.place-order-btn:active { transform: scale(0.98); }
+
+/* ── SCROLLBAR GLOBAL ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(232,160,32,0.18); border-radius: 999px; }

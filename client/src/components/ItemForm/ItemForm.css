@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ── CONTAINER ── */
+.item-form-container {
+    font-family: 'Outfit', sans-serif;
+}
+.item-form-container::-webkit-scrollbar { width: 4px; }
+.item-form-container::-webkit-scrollbar-thumb { background: rgba(232,160,32,0.2); border-radius: 999px; }
+.item-form-container::-webkit-scrollbar-track { background: transparent; }
+
+/* ── CARD (white → dark) ── */
+.item-form-container .form-container,
+.item-form-container .card {
+    background: rgba(20, 17, 12, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 14px !important;
+    font-family: 'Outfit', sans-serif;
+}
+.item-form-container .card-body {
+    padding: 20px !important;
+}
+
+/* ── LABELS ── */
+.item-form-container .form-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: rgba(255, 255, 255, 0.32) !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+    margin-bottom: 7px !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+/* ── INPUTS / SELECT / TEXTAREA ── */
+.item-form-container .form-control,
+.item-form-container select.form-control {
+    font-family: 'Outfit', sans-serif !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 10px !important;
+    color: #e8e8e8 !important;
+    font-size: 13px !important;
+    padding: 11px 14px !important;
+    outline: none !important;
+    transition: border-color 0.2s, background 0.2s;
+}
+.item-form-container .form-control:focus,
+.item-form-container select.form-control:focus {
+    border-color: rgba(232, 160, 32, 0.5) !important;
+    background: rgba(232, 160, 32, 0.04) !important;
+    box-shadow: none !important;
+}
+.item-form-container .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.18) !important;
+}
+.item-form-container select.form-control option {
+    background: #0f0d0b !important;
+    color: #e8e8e8 !important;
+}
+.item-form-container textarea.form-control {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+/* ── UPLOAD IMAGE ── */
+.item-form-container .form-label img {
+    border-radius: 12px;
+    border: 2px dashed rgba(232, 160, 32, 0.35);
+    padding: 4px;
+    background: rgba(232, 160, 32, 0.06);
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+}
+.item-form-container .form-label img:hover {
+    border-color: rgba(232, 160, 32, 0.65);
+    background: rgba(232, 160, 32, 0.1);
+}
+
+/* ── SAVE BUTTON ── */
+.item-form-container .btn-warning {
+    background: #e8a020 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    color: #0b0b0b !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 13px !important;
+    letter-spacing: 0.2px !important;
+    transition: background 0.18s, transform 0.1s !important;
+    cursor: pointer;
+}
+.item-form-container .btn-warning:hover { background: #d4911a !important; }
+.item-form-container .btn-warning:active { transform: scale(0.98) !important; }
+.item-form-container .btn-warning:disabled {
+    background: rgba(232, 160, 32, 0.4) !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}

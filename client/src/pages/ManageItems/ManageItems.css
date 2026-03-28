@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ── MAIN CONTAINER ── */
+.items-container {
+    display: flex;
+    gap: 16px;
+    padding: 18px 20px;
+    height: calc(100vh - 52px);
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+
+    background-color: #0b0b0b;
+    background-image:
+        repeating-linear-gradient(rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px),
+        repeating-linear-gradient(90deg, rgba(232,160,32,0.03) 0, rgba(232,160,32,0.03) 1px, transparent 1px, transparent 48px);
+}
+
+/* ── LEFT COLUMN ── */
+.left-column {
+    flex: 0.7;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 20px;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: rgba(14, 12, 9, 0.92);
+    overflow-y: auto;
+}
+
+.left-column::-webkit-scrollbar { width: 4px; }
+.left-column::-webkit-scrollbar-thumb { background: rgba(232,160,32,0.18); border-radius: 999px; }
+
+/* ── RIGHT COLUMN ── */
+.right-column {
+    flex: 0.3;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 18px;
+    height: 100%;
+    box-sizing: border-box;
+    background: rgba(14, 12, 9, 0.92);
+    overflow-y: auto;
+}
+
+.right-column::-webkit-scrollbar { width: 4px; }
+.right-column::-webkit-scrollbar-thumb { background: rgba(232,160,32,0.18); border-radius: 999px; }
