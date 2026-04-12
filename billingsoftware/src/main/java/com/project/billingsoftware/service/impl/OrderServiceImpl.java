@@ -55,7 +55,8 @@ public class OrderServiceImpl implements OrderService {
         double grandTotal = subtotal + tax;
 
         OrderEntity newOrder = OrderEntity.builder()
-                .orderId("ORD-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase())
+//                .orderId("ORD-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase())
+                .orderId("ORD" + System.currentTimeMillis())
                 .customerName(request.getCustomerName())
                 .phoneNumber(request.getPhoneNumber())
                 .subtotal(subtotal)

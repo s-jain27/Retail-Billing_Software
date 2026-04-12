@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/payments")
 @RequiredArgsConstructor
+@CrossOrigin("*")
 public class PaymentController {
 
     private final RazorpayService razorpayService;
@@ -30,3 +31,5 @@ public class PaymentController {
         return orderService.verifyPayment(request);
     }
 }
+
+
