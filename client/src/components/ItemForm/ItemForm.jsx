@@ -3,6 +3,7 @@ import {assets} from "../../assets/assets.js";
 import {AppContext} from "../../context/AppContext.jsx";
 import toast from "react-hot-toast";
 import {addItem} from "../../Service/ItemService.js";
+import {uploadImage} from "../../Service/CloudinaryService.js";
 import './ItemForm.css';
 
 const ItemForm = () => {
@@ -24,17 +25,36 @@ const ItemForm = () => {
 
     const onSubmitHandler = async (e) => {
         e.preventDefault();
+        
+        if (!image) {
+            toast.error("Select image");
+            return;
+        }
+        
         setLoading(true);
-        const formData = new FormData();
-        formData.append("item", JSON.stringify(data));
-        formData.append("file", image);
+        
         try {
-            if (!image) {
-                toast.error("Select image");
+            // STEP 1: Pehle Cloudinary par image upload karo
+            const uploadedImageUrl = await uploadImage(image);
+            
+            // Ye line Console mein URL print karegi (Test karne ke liye)
+            console.log("Item Cloudinary URL:", uploadedImageUrl); 
+
+            if (!uploadedImageUrl) {
+                toast.error("Cloudinary upload failed!");
+                setLoading(false);
                 return;
             }
 
-            const response = await addItem(formData);
+            // STEP 2: Naya JSON payload banao (FormData hata diya)
+            const itemPayload = {
+                ...data,
+                imgUrl: uploadedImageUrl // Item ke liye bhi humne 'imgUrl' rakha hai
+            };
+
+            // STEP 3: Apne backend ko JSON payload bhejo
+            const response = await addItem(itemPayload);
+            
             if (response.status === 201) {
                 setItemsData([...itemsData, response.data]);
                 setCategories((prevCategories) =>

@@ -1,8 +1,9 @@
-import {useContext, useEffect, useState} from "react";
+import {useContext, useState} from "react";
 import {assets} from "../../assets/assets.js";
 import toast from "react-hot-toast";
 import {addCategory} from "../../Service/CategoryService.js";
 import {AppContext} from "../../context/AppContext.jsx";
+import {uploadImage} from "../../Service/CloudinaryService.js"; // 👈 Ye add kiya hai
 
 const CategoryForm = () => {
     const {setCategories, categories} = useContext(AppContext);
@@ -28,15 +29,34 @@ const CategoryForm = () => {
             toast.error("Select image for category");
             return;
         }
+        
         setLoading(true);
-        const formData = new FormData();
-        formData.append("category", JSON.stringify(data));
-        formData.append("file", image);
+        
         try {
-            const response = await addCategory(formData);
+            // STEP 1: Pehle image Cloudinary par upload karo
+            const uploadedImageUrl = await uploadImage(image);
+            
+            // Console mein URL print karke check karne ke liye
+            console.log("Cloudinary URL aaya:", uploadedImageUrl);
+            
+            if (!uploadedImageUrl) {
+                toast.error("Cloudinary upload failed!");
+                setLoading(false);
+                return; 
+            }
+
+            // STEP 2: Ab backend ke liye JSON payload ready karo (FormData hata diya)
+            const categoryPayload = {
+                ...data,
+                imgUrl: uploadedImageUrl // 👈 Backend ko string URL jayega
+            };
+
+            // STEP 3: Backend ko data bhejo
+            const response = await addCategory(categoryPayload);
+            
             if (response.status === 201) {
                 setCategories([...categories, response.data]);
-                toast.success("Category added");
+                toast.success("Category added successfully");
                 setData({
                     name: "",
                     description: "",
@@ -44,10 +64,10 @@ const CategoryForm = () => {
                 });
                 setImage(false);
             }
-        }catch(err) {
+        } catch(err) {
             console.error(err);
             toast.error("Error adding category");
-        }finally {
+        } finally {
             setLoading(false);
         }
     }
