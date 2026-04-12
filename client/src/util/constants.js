@@ -1,3 +1,4 @@
 export const AppConstants = {
-    RAZORPAY_KEY_ID: "your_key_id"
+    // Ye line environment variable se value kheenchegi
+    RAZORPAY_KEY_ID: import.meta.env.VITE_RAZORPAY_KEY_ID 
 }
