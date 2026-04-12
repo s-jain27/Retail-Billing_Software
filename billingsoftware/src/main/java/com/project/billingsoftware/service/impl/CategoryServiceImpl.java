@@ -1,3 +1,4 @@
+
 package com.project.billingsoftware.service.impl;
 
 import com.project.billingsoftware.entity.CategoryEntity;
@@ -6,44 +7,30 @@ import com.project.billingsoftware.io.CategoryResponse;
 import com.project.billingsoftware.repository.CategoryRepository;
 import com.project.billingsoftware.repository.ItemRepository;
 import com.project.billingsoftware.service.CategoryService;
-import com.project.billingsoftware.service.FileUploadService;
 
-import org.springframework.util.StringUtils;
-import java.nio.file.Path;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
-
 
 @Service
 @RequiredArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
-    private final FileUploadService fileUploadService;
     private final ItemRepository itemRepository;
 
     @Override
-    public CategoryResponse add(CategoryRequest request , MultipartFile file) throws IOException {
-        // String imgUrl = fileUploadService.uploadFile(file);
-        String fileName = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(file.getOriginalFilename());
-        Path uploadPath = Paths.get("uploads").toAbsolutePath().normalize();
-        Files.createDirectories(uploadPath);
-        Path targetLocation = uploadPath.resolve(fileName);
-        Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
-        String imgUrl = "http://localhost:8081/api/v1.0/uploads/"+fileName;
+    public CategoryResponse add(CategoryRequest request) {
+        // 1. Request se entity banao (isme imgUrl bhi set ho jayega)
         CategoryEntity newCategory = convertToEntity(request);
-        newCategory.setImgUrl(imgUrl);
-        CategoryEntity savedCategory= categoryRepository.save(newCategory);
+
+        // 2. Database mein save karo
+        CategoryEntity savedCategory = categoryRepository.save(newCategory);
+
+        // 3. Response wapas bhej do
         return convertToResponse(savedCategory);
     }
 
@@ -58,20 +45,12 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void delete(String categoryId) {
         CategoryEntity existingCategory = categoryRepository.findByCategoryId(categoryId)
-                .orElseThrow(() -> new RuntimeException("Category not found: "+categoryId));
-        // fileUploadService.deleteFile(existingCategory.getImgUrl());
-        String imgUrl = existingCategory.getImgUrl();
-        String fileName = imgUrl.substring(imgUrl.lastIndexOf("/")+1);
-        Path uploadPath = Paths.get("uploads").toAbsolutePath().normalize();
-        Path filePath = uploadPath.resolve(fileName);
-        try {
-            Files.deleteIfExists(filePath);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+                .orElseThrow(() -> new RuntimeException("Category not found: " + categoryId));
+
+        // Local folder se delete karne ka logic hata diya kyunki photo ab Cloudinary par hai.
+        // Direct database se category delete kar do:
         categoryRepository.delete(existingCategory);
     }
-
 
     private CategoryResponse convertToResponse(CategoryEntity newCategory) {
         Integer itemsCount = itemRepository.countByCategoryId(newCategory.getId());
@@ -87,13 +66,13 @@ public class CategoryServiceImpl implements CategoryService {
                 .build();
     }
 
-
     private CategoryEntity convertToEntity(CategoryRequest request) {
         return CategoryEntity.builder()
                 .categoryId(UUID.randomUUID().toString())
                 .name(request.getName())
                 .description(request.getDescription())
                 .bgColor(request.getBgColor())
+                .imgUrl(request.getImgUrl()) // 👈 Ye sabse important addition hai! Frontend ka URL yahan set hoga
                 .build();
     }
 }

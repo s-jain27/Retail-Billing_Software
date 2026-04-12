@@ -1,18 +1,12 @@
+
 package com.project.billingsoftware.service.impl;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
-import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.project.billingsoftware.entity.CategoryEntity;
@@ -32,28 +26,22 @@ public class ItemServiceImpl implements ItemService {
     private final ItemRepository itemRepository;
 
     @Override
-    public ItemResponse add(ItemRequest request, MultipartFile file) throws IOException {
-        
-        // 1. Local Image Upload Logic (No AWS S3)
-        String extension = StringUtils.getFilenameExtension(file.getOriginalFilename());
-        String fileName = UUID.randomUUID().toString() + "." + extension;
-        Path uploadPath = Paths.get("uploads").toAbsolutePath().normalize();
-        Files.createDirectories(uploadPath);
-        Path targetLocation = uploadPath.resolve(fileName);
-        Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
-        
-        // Create the local URL string
-        String imgUrl = "http://localhost:8081/api/v1.0/uploads/" + fileName;
+    public ItemResponse add(ItemRequest request) { // MultipartFile aur IOException hata diya
 
-        // 2. Database Save Logic
+        // 1. DTO se direct Entity banayi
         ItemEntity newItem = convertToEntity(request);
+
+        // 2. Category find karo
         CategoryEntity existingCategory = categoryRepository.findByCategoryId(request.getCategoryId())
                 .orElseThrow(() -> new RuntimeException("Category not found: " + request.getCategoryId()));
-        
+
         newItem.setCategory(existingCategory);
-        newItem.setImgUrl(imgUrl);
+
+        // 3. Cloudinary ka link direct database entity mein set kar diya
+        newItem.setImgUrl(request.getImgUrl());
+
         newItem = itemRepository.save(newItem);
-        
+
         return convertToResponse(newItem);
     }
 
@@ -92,19 +80,13 @@ public class ItemServiceImpl implements ItemService {
     public void deleteItem(String itemId){
         ItemEntity existingItem = itemRepository.findByItemId(itemId)
                 .orElseThrow(() -> new RuntimeException("Item not found: " + itemId));
-        
-        // 3. Local File Deletion Logic
-        String imgUrl = existingItem.getImgUrl();
-        String fileName = imgUrl.substring(imgUrl.lastIndexOf("/") + 1);
-        Path uploadPath = Paths.get("uploads").toAbsolutePath().normalize();
-        Path filePath = uploadPath.resolve(fileName);
-        
+
+
         try {
-            Files.deleteIfExists(filePath);
             itemRepository.delete(existingItem);
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Unable to delete the image");
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Unable to delete the item");
         }
     }
 }
